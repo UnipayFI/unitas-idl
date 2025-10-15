@@ -1,0 +1,634 @@
+{
+  "address": "SUSD2TSk8DJodCkPviKb2okzbeQ597kCBjLVjq3G7pp",
+  "metadata": {
+    "name": "susdu",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [],
+  "accounts": [
+    {
+      "name": "AccessRegistry",
+      "discriminator": [
+        238,
+        137,
+        96,
+        52,
+        107,
+        187,
+        17,
+        132
+      ]
+    },
+    {
+      "name": "AccessRole",
+      "discriminator": [
+        8,
+        82,
+        218,
+        99,
+        28,
+        201,
+        207,
+        52
+      ]
+    },
+    {
+      "name": "SusduConfig",
+      "discriminator": [
+        73,
+        75,
+        176,
+        107,
+        251,
+        133,
+        115,
+        150
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AdminTransferCompleted",
+      "discriminator": [
+        59,
+        133,
+        122,
+        193,
+        164,
+        142,
+        48,
+        94
+      ]
+    },
+    {
+      "name": "AdminTransferProposed",
+      "discriminator": [
+        203,
+        168,
+        175,
+        51,
+        239,
+        104,
+        20,
+        85
+      ]
+    },
+    {
+      "name": "SusduConfigInitialized",
+      "discriminator": [
+        39,
+        98,
+        193,
+        12,
+        28,
+        155,
+        116,
+        102
+      ]
+    },
+    {
+      "name": "SusduMetadataUpdated",
+      "discriminator": [
+        107,
+        138,
+        1,
+        83,
+        116,
+        211,
+        119,
+        192
+      ]
+    },
+    {
+      "name": "SusduTokenCreated",
+      "discriminator": [
+        118,
+        127,
+        25,
+        21,
+        134,
+        213,
+        18,
+        209
+      ]
+    },
+    {
+      "name": "SusduTokenMinted",
+      "discriminator": [
+        19,
+        196,
+        100,
+        20,
+        47,
+        21,
+        211,
+        121
+      ]
+    },
+    {
+      "name": "SusduTokenRedeemed",
+      "discriminator": [
+        120,
+        53,
+        125,
+        39,
+        80,
+        104,
+        101,
+        231
+      ]
+    },
+    {
+      "name": "SusduTokenRedistributed",
+      "discriminator": [
+        179,
+        248,
+        94,
+        182,
+        230,
+        82,
+        6,
+        220
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "ConfigAlreadyInitialized",
+      "msg": "Config already initialized"
+    },
+    {
+      "code": 6001,
+      "name": "ConfigNotInitialized",
+      "msg": "Config not initialized"
+    },
+    {
+      "code": 6002,
+      "name": "ConfigAlreadySetupSusdu",
+      "msg": "Config already setup susdu"
+    },
+    {
+      "code": 6003,
+      "name": "ConfigNotSetupSusdu",
+      "msg": "Config not setup susdu"
+    },
+    {
+      "code": 6004,
+      "name": "ProposedAdminAlreadySet",
+      "msg": "Proposed admin already set"
+    },
+    {
+      "code": 6005,
+      "name": "ProposedAdminIsCurrentAdmin",
+      "msg": "Proposed admin is current admin"
+    },
+    {
+      "code": 6006,
+      "name": "UnauthorizedRole",
+      "msg": "Unauthorized role"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidAdminAuthority",
+      "msg": "Invalid admin authority"
+    },
+    {
+      "code": 6008,
+      "name": "InsufficientSusdu",
+      "msg": "Insufficient susdu"
+    },
+    {
+      "code": 6009,
+      "name": "AmountMustBeGreaterThanZero",
+      "msg": "Amount must be greater than zero"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidSusduAmount",
+      "msg": "Invalid susdu amount"
+    },
+    {
+      "code": 6011,
+      "name": "InvalidSusduTokenAccount",
+      "msg": "Invalid susdu token account"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidReceiverSusduTokenAccount",
+      "msg": "Invalid receiver susdu token account"
+    },
+    {
+      "code": 6013,
+      "name": "InvalidSusduToken",
+      "msg": "Invalid susdu token"
+    },
+    {
+      "code": 6014,
+      "name": "AccessRoleNotInitialized",
+      "msg": "Access role not initialized"
+    },
+    {
+      "code": 6015,
+      "name": "AccessRegistryMismatch",
+      "msg": "Access registry mismatch"
+    },
+    {
+      "code": 6016,
+      "name": "MathOverflow",
+      "msg": "Math overflow"
+    },
+    {
+      "code": 6017,
+      "name": "OnlyAdminCanProposeNewAdmin",
+      "msg": "Only the current admin can propose a new admin"
+    },
+    {
+      "code": 6018,
+      "name": "OnlyProposedAdminCanAccept",
+      "msg": "Only the proposed admin can accept the transfer"
+    },
+    {
+      "code": 6019,
+      "name": "NoPendingAdminTransfer",
+      "msg": "No pending admin transfer"
+    }
+  ],
+  "types": [
+    {
+      "name": "AccessRegistry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "is_initialized",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AccessRole",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "role",
+            "type": {
+              "defined": {
+                "name": "Role"
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "is_initialized",
+            "type": "bool"
+          },
+          {
+            "name": "access_registry",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AdminTransferCompleted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "susdu_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "previous_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_admin",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AdminTransferProposed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "susdu_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "current_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "proposed_admin",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreateSusduArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "name": "uri",
+            "type": "string"
+          },
+          {
+            "name": "decimals",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MetadataFieldArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "name": "uri",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Role",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "GuardianAdmin"
+          },
+          {
+            "name": "UsduMinter"
+          },
+          {
+            "name": "UsduRedeemer"
+          },
+          {
+            "name": "SusduMinter"
+          },
+          {
+            "name": "SusduRedeemer"
+          },
+          {
+            "name": "SusduDistributor"
+          },
+          {
+            "name": "CollateralDepositor"
+          },
+          {
+            "name": "CollateralWithdrawer"
+          },
+          {
+            "name": "FundCustodian"
+          },
+          {
+            "name": "VaultAdmin"
+          },
+          {
+            "name": "RewardDistributor"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SusduConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "access_registry",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "is_initialized",
+            "type": "bool"
+          },
+          {
+            "name": "susdu_token",
+            "type": "pubkey"
+          },
+          {
+            "name": "susdu_token_bump",
+            "type": "u8"
+          },
+          {
+            "name": "is_susdu_token_initialized",
+            "type": "bool"
+          },
+          {
+            "name": "total_supply",
+            "type": "u128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SusduConfigInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "susdu_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "access_registry",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SusduMetadataUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "susdu_token",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "name": "uri",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SusduTokenCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "susdu_token",
+            "type": "pubkey"
+          },
+          {
+            "name": "decimals",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SusduTokenMinted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "susdu_token",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "receiver",
+            "type": "pubkey"
+          },
+          {
+            "name": "receiver_token_account",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SusduTokenRedeemed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "susdu_token",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "caller",
+            "type": "pubkey"
+          },
+          {
+            "name": "caller_token_account",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SusduTokenRedistributed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "susdu_token",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "from",
+            "type": "pubkey"
+          },
+          {
+            "name": "to",
+            "type": "pubkey"
+          }
+        ]
+      }
+    }
+  ],
+  "constants": [
+    {
+      "name": "SUSDU_CONFIG_SEED",
+      "type": "string",
+      "value": "\"susdu-config\""
+    },
+    {
+      "name": "SUSDU_SEED",
+      "type": "string",
+      "value": "\"susdu-spl-token\""
+    }
+  ]
+}
